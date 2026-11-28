@@ -1,0 +1,27 @@
+{
+  "stats": {
+    "youtube": "203K",
+    "tiktok": "260K",
+    "instagram": "12.7K",
+    "facebook": "72K"
+  },
+  "socials": {
+    "youtube": "https://www.youtube.com/@Muhiawamaingipodcast",
+    "tiktok": "",
+    "instagram": "",
+    "facebook": ""
+  },
+  "contact": {
+    "email": "",
+    "phone": ""
+  },
+  "brands": [
+    {
+      "id": "phoneplace-kenya",
+      "name": "PhonePlace Kenya",
+      "url": "https://www.phoneplacekenya.com",
+      "logo": "",
+      "featured": true
+    }
+  ]
+}

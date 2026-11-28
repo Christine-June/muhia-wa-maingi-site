@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-brand-mist font-sans text-brand-ink antialiased;
+    background-image: radial-gradient(ellipse at top, #ffe4ea 0%, transparent 60%);
+  }
+  ::selection {
+    @apply bg-brand-red text-white;
+  }
+}
+
+@layer components {
+  /* Faint grid lines like the reference design */
+  .hero-grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(232, 17, 45, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(232, 17, 45, 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, black 30%, transparent 95%);
+    pointer-events: none;
+  }
+
+  /* Big gradient name behind the portrait */
+  .hero-name {
+    background: linear-gradient(180deg, #e8112d 0%, #ff5a72 45%, rgba(255, 214, 222, 0.15) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Soft, faded second line like the reference ("John") */
+  .hero-name-soft {
+    background: linear-gradient(180deg, rgba(255, 90, 114, 0.6) 0%, rgba(255, 143, 160, 0.35) 55%, rgba(255, 214, 222, 0.05) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Fade the bottom of the portrait into the background */
+  /* Fade the bottom and the cropped side edges of the photo into the background */
+  .portrait-fade {
+    -webkit-mask-image: linear-gradient(to bottom, black 76%, transparent 100%),
+      linear-gradient(to right, transparent 0%, black 16%, black 86%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, black 76%, transparent 100%),
+      linear-gradient(to right, transparent 0%, black 16%, black 86%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
