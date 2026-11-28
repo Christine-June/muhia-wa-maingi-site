@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { SOCIALS } from '../components/icons.jsx';
 
-const KEY = 'mwm-admin-pass';
+const KEY = 'mwm-admin-session';
 
 // Shrinks an uploaded logo so it can be stored with the site content.
 function resizeImage(file, max = 320) {
@@ -57,9 +57,10 @@ function Login({ onLogin }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password }),
       });
-      if (!r.ok) throw new Error('Wrong password');
-      sessionStorage.setItem(KEY, password);
-      onLogin(password);
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(data.error || 'Wrong password');
+      sessionStorage.setItem(KEY, data.token); // only a temporary session token is kept, never the password
+      onLogin(data.token);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -197,7 +198,13 @@ function Enquiries({ password }) {
 
   const load = () =>
     fetch('/api/enquiries', { headers: { Authorization: `Bearer ${password}` } })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('Could not load enquiries'))))
+      .then((r) => {
+        if (r.status === 401) {
+          sessionStorage.removeItem(KEY);
+          window.location.reload();
+        }
+        return r.ok ? r.json() : Promise.reject(new Error('Could not load enquiries'));
+      })
       .then(setList)
       .catch((e) => setError(e.message));
 
@@ -254,6 +261,14 @@ function Enquiries({ password }) {
 }
 
 export default function Admin() {
+  useEffect(() => {
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex, nofollow';
+    document.head.appendChild(meta);
+    document.title = 'Admin';
+    return () => meta.remove();
+  }, []);
   const [password, setPassword] = useState(() => sessionStorage.getItem(KEY) || '');
   const [site, setSite] = useState(null);
   const [status, setStatus] = useState({ type: '', msg: '' });
@@ -314,6 +329,7 @@ export default function Admin() {
   };
 
   const logout = () => {
+    fetch('/api/logout', { method: 'POST', headers: { Authorization: `Bearer ${password}` } }).catch(() => {});
     sessionStorage.removeItem(KEY);
     setPassword('');
     setSite(null);

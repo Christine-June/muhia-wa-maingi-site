@@ -7,6 +7,7 @@ import LatestVideos, { VideoModal } from './components/LatestVideos.jsx';
 import { Services, Packages, Faq } from './components/Services.jsx';
 import Contact from './components/Contact.jsx';
 import Admin from './admin/Admin.jsx';
+import Privacy from './components/Privacy.jsx';
 import { useSite, useVideos } from './lib/useSite.js';
 
 function Home() {
@@ -33,7 +34,12 @@ function Home() {
   );
 }
 
+// Change the admin address by setting VITE_ADMIN_PATH (e.g. /mwm-studio-4821) before building.
+const ADMIN_PATH = (import.meta.env.VITE_ADMIN_PATH || '/admin').replace(/\/+$/, '');
+
 export default function App() {
-  const isAdmin = window.location.pathname.replace(/\/+$/, '') === '/admin';
-  return isAdmin ? <Admin /> : <Home />;
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (path === ADMIN_PATH) return <Admin />;
+  if (path === '/privacy') return <Privacy />;
+  return <Home />;
 }

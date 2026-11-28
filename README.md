@@ -30,6 +30,7 @@ npm run dev
 | `GITHUB_TOKEN` | Fine-grained GitHub token with **Contents: Read and write** on this repo |
 | `GITHUB_REPO` | `your-github-username/your-repo-name` |
 | `GITHUB_BRANCH` | `main` |
+| `VITE_ADMIN_PATH` | *(optional)* a secret admin address, e.g. `/mwm-studio-4821` (default `/admin`) |
 
 ### Why the GitHub token?
 
@@ -55,3 +56,18 @@ Without those variables the site still works, but edits only last until the next
 - `server/`: API: `/api/site`, `/api/videos`, `/api/login`
 - `public/muhia-cutout.webp`: background-removed hero photo
 - `public/muhia.jpg`: original photo (used as a fallback in About)
+
+## Security built in
+
+- Admin is **switched off in production** unless `ADMIN_PASSWORD` (12+ characters) is set.
+- 5 wrong passwords from one IP → locked out for 15 minutes. Failed attempts are logged in Render's logs.
+- Logging in gives an 8-hour session token; the password is never stored in the browser. "Log out" ends the session.
+- Security headers (CSP, HSTS, clickjacking protection), small request size limits, no error details shown to visitors.
+- All links saved from admin are cleaned (only `http/https` allowed), so no script links can be injected.
+- Contact form: consent checkbox, honeypot + rate limit against spam bots, enquiries auto-deleted after 12 months.
+- Admin page is hidden from search engines (`noindex`).
+
+## Privacy / legal
+
+- `/privacy` has a plain-language privacy policy written with Kenya's Data Protection Act, 2019 in mind. **Have MWM Network review it.**
+- Keep the GitHub repo private (enquiries are stored there).

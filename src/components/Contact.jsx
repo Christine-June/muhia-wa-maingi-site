@@ -12,7 +12,7 @@ const NAV = [
 ];
 
 export default function Contact({ site }) {
-  const empty = { name: '', email: '', brand: '', message: '', website: '' };
+  const empty = { name: '', email: '', brand: '', message: '', website: '', consent: false };
   const [form, setForm] = useState(empty);
   const [status, setStatus] = useState({ state: 'idle', msg: '' });
   const { email, phone } = site.contact || {};
@@ -78,6 +78,22 @@ export default function Contact({ site }) {
               value={form.message}
               onChange={set('message')}
             />
+            <label className="flex items-start gap-2.5 text-sm text-brand-ink/70 sm:col-span-2">
+              <input
+                type="checkbox"
+                required
+                checked={form.consent}
+                onChange={(e) => setForm((f) => ({ ...f, consent: e.target.checked }))}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-brand-red"
+              />
+              <span>
+                I agree that MWM Network LTD may use my details only to reply to this enquiry, as explained in the{' '}
+                <a href="/privacy" className="font-medium text-brand-red underline">
+                  Privacy Policy
+                </a>
+                .
+              </span>
+            </label>
             {/* honeypot: hidden from people, bots fill it in */}
             <input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={set('website')} className="hidden" aria-hidden />
             <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
@@ -111,7 +127,12 @@ export default function Contact({ site }) {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-brand-ink/10 pt-6 text-sm text-brand-ink/60 sm:flex-row">
-          <p>© {new Date().getFullYear()} Muhia Wa Maingi · MWM Network LTD</p>
+          <p>
+            © {new Date().getFullYear()} Muhia Wa Maingi · MWM Network LTD ·{' '}
+            <a href="/privacy" className="hover:text-brand-red hover:underline">
+              Privacy Policy
+            </a>
+          </p>
           <div className="flex items-center gap-2">
             {SOCIALS.filter((s) => site.socials[s.key]).map(({ key, label, Icon }) => (
               <a
